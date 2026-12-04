@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.db*
+.impeccable/
+.taste-skill/
+shots/
+data/raw/
+backup/
+*.pdf
+.env
+.env.*

@@ -1,0 +1,64 @@
+/* Four looks, one meaning: --paid is always the insurer (teal), hatched --cut is always the family (coral),
+   --maybe is not known yet (amber). Night is the default; Daylight is the light studio version of it. */
+:root, :root[data-theme='monsoon'] {
+  --bg: #060b14; --bg-2: #09111d; --floor: #0c1726; --panel: #0d1726; --panel-2: #132136; --line: #1c2c42; --field: #08101c; --edge: #3a5070;
+  --text: #eef3f9; --muted: #9aabc0; --accent: #7df9e1; --on-accent: #032620; --glow: 125 249 225;
+  --paid: #22b8a6; --cut: #ff6a55; --cut-2: #a8392b; --maybe: #f6b740; --maybe-text: #f6b740; --warn-bg: #2e230b; --warn-line: #f6b740;
+  --aura-a: rgb(34 184 166 / 0.16); --aura-b: rgb(255 106 85 / 0.10);
+  --glass: rgb(255 255 255 / 0.035); --glass-line: rgb(173 204 240 / 0.12); --hi: rgb(255 255 255 / 0.07);
+  --shadow: 0 1px 0 var(--hi) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+:root[data-theme='midnight'] {
+  --bg: #020409; --bg-2: #05080f; --floor: #080d18; --panel: #0a0f1b; --panel-2: #111829; --line: #1b2438; --field: #05080f; --edge: #3b4a69;
+  --text: #f3f5fb; --muted: #a3afc6; --accent: #ffc857; --on-accent: #241600; --glow: 255 200 87;
+  --paid: #2ec4b0; --cut: #ff6f87; --cut-2: #a53452; --maybe: #ffe07a; --maybe-text: #ffe07a; --warn-bg: #30260d; --warn-line: #ffe07a;
+  --aura-a: rgb(255 200 87 / 0.10); --aura-b: rgb(46 196 176 / 0.10);
+  --glass: rgb(255 255 255 / 0.03); --glass-line: rgb(190 205 240 / 0.11); --hi: rgb(255 255 255 / 0.06);
+}
+:root[data-theme='daylight'] {
+  --bg: #f4f7fa; --bg-2: #eaf0f5; --floor: #dde6ee; --panel: #ffffff; --panel-2: #f2f6f9; --line: #dbe3ec; --field: #ffffff; --edge: #8193a8;
+  --text: #0a1220; --muted: #4a5869; --accent: #0b7a6d; --on-accent: #ffffff; --glow: 11 122 109;
+  --paid: #0f8f80; --cut: #c03526; --cut-2: #f3b2a6; --maybe: #e0a100; --maybe-text: #845b00; --warn-bg: #fff4d6; --warn-line: #b98500;
+  --aura-a: rgb(15 143 128 / 0.12); --aura-b: rgb(210 65 47 / 0.08);
+  --glass: rgb(255 255 255 / 0.72); --glass-line: rgb(10 18 32 / 0.08); --hi: rgb(255 255 255 / 0.9);
+  --shadow: 0 1px 2px rgb(10 18 32 / 0.06), 0 24px 44px -26px rgb(10 18 32 / 0.28);
+  color-scheme: light;
+}
+/* before the app has set a theme, a light-mode device already sees the light studio: no flash of Night */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f4f7fa; --bg-2: #eaf0f5; --floor: #dde6ee; --panel: #ffffff; --panel-2: #f2f6f9; --line: #dbe3ec; --field: #ffffff; --edge: #8193a8;
+    --text: #0a1220; --muted: #4a5869; --accent: #0b7a6d; --on-accent: #ffffff; --glow: 11 122 109;
+    --paid: #0f8f80; --cut: #c03526; --cut-2: #f3b2a6; --maybe: #e0a100; --maybe-text: #845b00; --warn-bg: #fff4d6; --warn-line: #b98500;
+    --aura-a: rgb(15 143 128 / 0.12); --aura-b: rgb(210 65 47 / 0.08);
+    --glass: rgb(255 255 255 / 0.72); --glass-line: rgb(10 18 32 / 0.08); --hi: rgb(255 255 255 / 0.9);
+    --shadow: 0 1px 2px rgb(10 18 32 / 0.06), 0 24px 44px -26px rgb(10 18 32 / 0.28);
+    color-scheme: light;
+  }
+}
+:root[data-theme='sand'] {
+  --bg: #f3eee5; --bg-2: #ebe3d6; --floor: #ddd2c0; --panel: #fffcf6; --panel-2: #f6efe3; --line: #e0d4c1; --field: #fffdf9; --edge: #8d7a5e;
+  --text: #1e1a15; --muted: #5d5040; --accent: #9a3b12; --on-accent: #ffffff; --glow: 154 59 18;
+  --paid: #17646a; --cut: #b02c4f; --cut-2: #e8a8ba; --maybe: #d99a1c; --maybe-text: #774f00; --warn-bg: #ffeec2; --warn-line: #a87408;
+  --aura-a: rgb(23 100 106 / 0.10); --aura-b: rgb(154 59 18 / 0.08);
+  --glass: rgb(255 252 246 / 0.75); --glass-line: rgb(60 40 10 / 0.09); --hi: rgb(255 255 255 / 0.8);
+  --shadow: 0 1px 2px rgb(70 45 10 / 0.08), 0 24px 44px -26px rgb(70 45 10 / 0.32);
+  color-scheme: light;
+}
+:root {
+  --hatch: repeating-linear-gradient(135deg, var(--cut) 0 5px, var(--cut-2) 5px 8px);
+  --open: repeating-linear-gradient(135deg, var(--cut) 0 4px, var(--maybe) 4px 9px);
+  --r: 18px; --r-s: 11px; --pill: 999px; --gap: 1.25rem; --pad: 1.5rem;
+  --micro: 160ms; --ui: 320ms; --k: 1;
+  --settle: cubic-bezier(0.16, 1, 0.3, 1); --cutcurve: cubic-bezier(0.7, 0, 0.1, 1); --press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --font: 'Hanken', 'Hanken Wait', 'Anek', system-ui, sans-serif;
+  --display: 'Bricolage', 'Bricolage Wait', 'Anek', system-ui, sans-serif;
+  --mono: 'JB Mono', ui-monospace, 'Cascadia Mono', monospace;
+}
+:root[data-pace='calm'] { --k: 1.6; }
+:root[data-density='compact'] { --gap: 0.8rem; --pad: 1rem; }
+:root[data-corners='sharp'] { --r: 2px; --r-s: 2px; --pill: 2px; }
+:root[data-corners='round'] { --r: 28px; --r-s: 16px; }
+:root[data-size='large'] { font-size: 112.5%; }
+:root[data-size='larger'] { font-size: 125%; }

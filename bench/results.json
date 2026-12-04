@@ -1,0 +1,169 @@
+{
+  "expertReviewed": false,
+  "scenarios": [
+    {
+      "name": "Digit, room above limit, hospital bills by room",
+      "policy": "arogya-digit",
+      "expected": 4918750,
+      "got": 4918750,
+      "ok": true,
+      "working": "room 20000, doctor 25000, OT 18750, shielded 95000 = 158750; less 5% = 150812.50; 200000 - 150812.50"
+    },
+    {
+      "name": "Digit, same bill, hospital charges the same in every room",
+      "policy": "arogya-digit",
+      "expected": 2425000,
+      "got": 2425000,
+      "ok": true,
+      "working": "185000 less 5% = 175750"
+    },
+    {
+      "name": "SBI, same bill as Digit",
+      "policy": "arogya-sbi",
+      "expected": 7590625,
+      "got": 7590625,
+      "ok": true,
+      "working": "20000 + 25000 + 18750 + 20000 + 6250 + 31250 + 9375 = 130625; less 5% = 124093.75"
+    },
+    {
+      "name": "SBI, flat-rate hospital makes no difference",
+      "policy": "arogya-sbi",
+      "expected": 7590625,
+      "got": 7590625,
+      "ok": true,
+      "working": "no differential-billing exemption in this wording"
+    },
+    {
+      "name": "SBI, consumables read as medicines",
+      "policy": "arogya-sbi",
+      "expected": 7234375,
+      "got": 7234375,
+      "ok": true,
+      "working": "130625 + 3750 = 134375; less 5% = 127656.25"
+    },
+    {
+      "name": "Aditya Birla, same bill",
+      "policy": "arogya-abhi",
+      "expected": 7590625,
+      "got": 7590625,
+      "ok": true,
+      "working": "same clause as SBI"
+    },
+    {
+      "name": "New India Floater, same bill",
+      "policy": "nia-floater",
+      "expected": 4125000,
+      "got": 4125000,
+      "ok": true,
+      "working": "158750 payable, no co-payment"
+    },
+    {
+      "name": "New India Floater, zone 2 treated in zone 1",
+      "policy": "nia-floater",
+      "expected": 7300000,
+      "got": 7300000,
+      "ok": true,
+      "working": "158750 less 20% = 127000"
+    },
+    {
+      "name": "National Plan A, no proportionate clause",
+      "policy": "national-parivar-plus-a",
+      "expected": 1100000,
+      "got": 1100000,
+      "ok": true,
+      "working": "room 24000 + 165000 = 189000"
+    },
+    {
+      "name": "National Plan A, outside network",
+      "policy": "national-parivar-plus-a",
+      "expected": 2990000,
+      "got": 2990000,
+      "ok": true,
+      "working": "189000 less 10% = 170100"
+    },
+    {
+      "name": "Digit, room at the limit",
+      "policy": "arogya-digit",
+      "expected": 1225000,
+      "got": 1225000,
+      "ok": true,
+      "working": "185000 less 5% = 175750; bill 188000"
+    },
+    {
+      "name": "Digit, ICU above limit, lower ratio reading",
+      "policy": "arogya-digit",
+      "expected": 1340000,
+      "got": 1340000,
+      "ok": true,
+      "working": "room 10000, ICU 20000, doctor 80% = 16000, medicines 10000, ambulance 2000 = 58000; less 5% = 55100; bill 68500 - 55100"
+    },
+    {
+      "name": "Digit, ICU above limit, day-weighted reading",
+      "policy": "arogya-digit",
+      "expected": 1150000,
+      "got": 1150000,
+      "ok": true,
+      "working": "ratio (2x1 + 2x0.8)/4 = 0.9; doctor 18000; 60000 less 5% = 57000; 68500 - 57000"
+    },
+    {
+      "name": "Digit, cataract sub-limit",
+      "policy": "arogya-digit",
+      "expected": 4100000,
+      "got": 4100000,
+      "ok": true,
+      "working": "79000 capped at 40000; less 5% = 38000"
+    },
+    {
+      "name": "New India, cataract sub-limit and no zone co-payment",
+      "policy": "nia-floater",
+      "expected": 2900000,
+      "got": 2900000,
+      "ok": true,
+      "working": "79000 capped at 50000; zone co-payment does not apply to sub-limited treatment"
+    },
+    {
+      "name": "Digit, cataract inside 24 months",
+      "policy": "arogya-digit",
+      "expected": 7900000,
+      "got": 7900000,
+      "ok": true,
+      "working": "specific waiting period"
+    },
+    {
+      "name": "Digit, bill above sum insured, cap first",
+      "policy": "arogya-digit",
+      "expected": 17500000,
+      "got": 17500000,
+      "ok": true,
+      "working": "650000 capped 500000; less 5% = 475000"
+    },
+    {
+      "name": "Digit, bill above sum insured, co-payment first",
+      "policy": "arogya-digit",
+      "expected": 15000000,
+      "got": 15000000,
+      "ok": true,
+      "working": "650000 less 5% = 617500, capped 500000"
+    },
+    {
+      "name": "SBI, pre-existing at 40 months",
+      "policy": "arogya-sbi",
+      "expected": 20000000,
+      "got": 20000000,
+      "ok": true,
+      "working": "48 month pre-existing exclusion"
+    },
+    {
+      "name": "Digit, pre-existing at 40 months",
+      "policy": "arogya-digit",
+      "expected": 4918750,
+      "got": 4918750,
+      "ok": true,
+      "working": "36 month exclusion is over"
+    }
+  ],
+  "differential": {
+    "cases": 20000,
+    "mismatches": 0
+  }
+}

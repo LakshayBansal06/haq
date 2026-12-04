@@ -1,0 +1,40 @@
+{
+  "checked": "2026-12-02",
+  "results": [
+    {
+      "id": "arogya-digit",
+      "uin": "GODHLIP24179V022324",
+      "document": true,
+      "quotes": 11,
+      "missing": []
+    },
+    {
+      "id": "arogya-sbi",
+      "uin": "SBIHLIP20180V011920",
+      "document": true,
+      "quotes": 10,
+      "missing": []
+    },
+    {
+      "id": "arogya-abhi",
+      "uin": "ADIHLIP20170V011920",
+      "document": true,
+      "quotes": 10,
+      "missing": []
+    },
+    {
+      "id": "nia-floater",
+      "uin": "NIAHLIP25039V082425",
+      "document": true,
+      "quotes": 11,
+      "missing": []
+    },
+    {
+      "id": "national-parivar-plus-a",
+      "uin": "NICHLIP21151V022021",
+      "document": true,
+      "quotes": 10,
+      "missing": []
+    }
+  ]
+}

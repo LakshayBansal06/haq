@@ -1,0 +1,1 @@
+{"name":"@haq/api","version":"0.1.0","private":true,"type":"module","dependencies":{"@fastify/helmet":"^13.2.0","@fastify/rate-limit":"^11.3.0","@fastify/static":"^11.0.0","fastify":"^5.12.8"}}

@@ -1,0 +1,32 @@
+{
+  "note": "Expected amounts were worked out by hand from the quoted clauses, in rupees, before the engine was run on them. No insurance professional has reviewed them yet.",
+  "bills": {
+    "A": { "roomRate": 8000, "roomDays": 4, "icuRate": 0, "icuDays": 0, "items": { "doctor": 40000, "ot": 30000, "medicines": 20000, "consumables": 10000, "implants": 50000, "diagnostics": 15000, "nonMedical": 3000 } },
+    "B": { "roomRate": 5000, "roomDays": 4, "icuRate": 0, "icuDays": 0, "items": { "doctor": 40000, "ot": 30000, "medicines": 20000, "consumables": 10000, "implants": 50000, "diagnostics": 15000, "nonMedical": 3000 } },
+    "C": { "roomRate": 5000, "roomDays": 2, "icuRate": 12500, "icuDays": 2, "items": { "doctor": 20000, "medicines": 10000, "ambulance": 3500 } },
+    "D": { "roomRate": 4000, "roomDays": 1, "icuRate": 0, "icuDays": 0, "items": { "doctor": 30000, "ot": 20000, "implants": 25000 } },
+    "E": { "roomRate": 5000, "roomDays": 10, "icuRate": 0, "icuDays": 0, "items": { "doctor": 300000, "ot": 200000, "medicines": 100000 } }
+  },
+  "scenarios": [
+    { "name": "Digit, room above limit, hospital bills by room", "policy": "arogya-digit", "si": 500000, "bill": "A", "family": 49187.5, "working": "room 20000, doctor 25000, OT 18750, shielded 95000 = 158750; less 5% = 150812.50; 200000 - 150812.50" },
+    { "name": "Digit, same bill, hospital charges the same in every room", "policy": "arogya-digit", "si": 500000, "bill": "A", "differentialBilling": false, "family": 24250, "working": "185000 less 5% = 175750" },
+    { "name": "SBI, same bill as Digit", "policy": "arogya-sbi", "si": 500000, "bill": "A", "family": 75906.25, "working": "20000 + 25000 + 18750 + 20000 + 6250 + 31250 + 9375 = 130625; less 5% = 124093.75" },
+    { "name": "SBI, flat-rate hospital makes no difference", "policy": "arogya-sbi", "si": 500000, "bill": "A", "differentialBilling": false, "family": 75906.25, "working": "no differential-billing exemption in this wording" },
+    { "name": "SBI, consumables read as medicines", "policy": "arogya-sbi", "si": 500000, "bill": "A", "readings": { "consumables": "medicine" }, "family": 72343.75, "working": "130625 + 3750 = 134375; less 5% = 127656.25" },
+    { "name": "Aditya Birla, same bill", "policy": "arogya-abhi", "si": 500000, "bill": "A", "family": 75906.25, "working": "same clause as SBI" },
+    { "name": "New India Floater, same bill", "policy": "nia-floater", "si": 500000, "bill": "A", "zone": "same", "family": 41250, "working": "158750 payable, no co-payment" },
+    { "name": "New India Floater, zone 2 treated in zone 1", "policy": "nia-floater", "si": 500000, "bill": "A", "zone": "z2z1", "family": 73000, "working": "158750 less 20% = 127000" },
+    { "name": "National Plan A, no proportionate clause", "policy": "national-parivar-plus-a", "si": 600000, "bill": "A", "zone": "same", "family": 11000, "working": "room 24000 + 165000 = 189000" },
+    { "name": "National Plan A, outside network", "policy": "national-parivar-plus-a", "si": 600000, "bill": "A", "zone": "same", "inNetwork": false, "family": 29900, "working": "189000 less 10% = 170100" },
+    { "name": "Digit, room at the limit", "policy": "arogya-digit", "si": 500000, "bill": "B", "family": 12250, "working": "185000 less 5% = 175750; bill 188000" },
+    { "name": "Digit, ICU above limit, lower ratio reading", "policy": "arogya-digit", "si": 500000, "bill": "C", "family": 13400, "working": "room 10000, ICU 20000, doctor 80% = 16000, medicines 10000, ambulance 2000 = 58000; less 5% = 55100; bill 68500 - 55100" },
+    { "name": "Digit, ICU above limit, day-weighted reading", "policy": "arogya-digit", "si": 500000, "bill": "C", "readings": { "mixedStay": "weighted" }, "family": 11500, "working": "ratio (2x1 + 2x0.8)/4 = 0.9; doctor 18000; 60000 less 5% = 57000; 68500 - 57000" },
+    { "name": "Digit, cataract sub-limit", "policy": "arogya-digit", "si": 500000, "bill": "D", "condition": "cataract", "family": 41000, "working": "79000 capped at 40000; less 5% = 38000" },
+    { "name": "New India, cataract sub-limit and no zone co-payment", "policy": "nia-floater", "si": 500000, "bill": "D", "condition": "cataract", "zone": "z2z1", "family": 29000, "working": "79000 capped at 50000; zone co-payment does not apply to sub-limited treatment" },
+    { "name": "Digit, cataract inside 24 months", "policy": "arogya-digit", "si": 500000, "bill": "D", "condition": "cataract", "months": 23, "family": 79000, "working": "specific waiting period" },
+    { "name": "Digit, bill above sum insured, cap first", "policy": "arogya-digit", "si": 500000, "bill": "E", "family": 175000, "working": "650000 capped 500000; less 5% = 475000" },
+    { "name": "Digit, bill above sum insured, co-payment first", "policy": "arogya-digit", "si": 500000, "bill": "E", "readings": { "copayOrder": "copayFirst" }, "family": 150000, "working": "650000 less 5% = 617500, capped 500000" },
+    { "name": "SBI, pre-existing at 40 months", "policy": "arogya-sbi", "si": 500000, "bill": "A", "ped": true, "months": 40, "family": 200000, "working": "48 month pre-existing exclusion" },
+    { "name": "Digit, pre-existing at 40 months", "policy": "arogya-digit", "si": 500000, "bill": "A", "ped": true, "months": 40, "family": 49187.5, "working": "36 month exclusion is over" }
+  ]
+}

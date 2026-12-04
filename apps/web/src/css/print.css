@@ -1,0 +1,23 @@
+@media print {
+  @page { margin: 16mm; }
+  :root { --bg: #fff; --bg-2: #fff; --panel: #fff; --panel-2: #f2f2f2; --field: #fff; --text: #000; --muted: #333; --line: #bbb; --edge: #666; --accent: #000; --on-accent: #fff; --paid: #1666b4; --cut: #c43d1c; --cut-2: #f0a893; --maybe: #e0a100; --shadow: none; }
+  body { background: #fff; color: #000; }
+  .shell.app { display: block; }
+  .top, .skip, .peek, .planner form, .actions, .save, .switch, .btn, .impact-scene, .stayfield .pick, .customise, .tile-tools, .stretch, .tray, .rent { display: none !important; }
+  .hero { min-height: 0; display: block; }
+  .hero-text { padding: 0; }
+  .page, .dash, .wrap { width: 100%; padding: 0; }
+  .route { min-height: 0; }
+  .planner, .rig, .cols { display: block; }
+  .answer, .impact, .twin-stage { position: static !important; }
+  .twin { min-height: 0 !important; }
+  .answer { border: 2px solid #000; background: none; }
+  .hero h1, .hero .lead, .counts { text-shadow: none; }
+  .ladder { height: 14rem; break-inside: avoid; }
+  .foot { margin: 2rem 0 0; padding: 0; border: 0; }
+  .ledger tr, .checks li, .compare li, .zones li, .tile { break-inside: avoid; }
+  .flow, .flow i, .strip, .strip i, .track, .track i, .tear i, .sw, .twin-bar, .twin-bar i, mark, .river path { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .flow, .strip, .track, .twin-bar { outline: 1px solid #000; }
+  .page-plot canvas { visibility: visible !important; }
+  .page-plot canvas + canvas { display: none; }
+}

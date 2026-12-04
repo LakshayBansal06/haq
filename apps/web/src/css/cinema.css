@@ -1,0 +1,12 @@
+/* The storytelling layer: the scroll-lit story, and the face for figures in charts. */
+/* the story, lit word by word as the reader scrolls through it */
+.story { padding: clamp(5rem, 12vw, 10rem) 0; }
+.littext { font: 700 clamp(1.9rem, 1.1rem + 3vw, 3.75rem)/1.12 var(--display); letter-spacing: -0.025em; max-width: 24ch; text-wrap: pretty; }
+:lang(hi) .littext { font-size: clamp(1.6rem, 1rem + 2.2vw, 2.9rem); line-height: 1.35; letter-spacing: 0; }
+.littext span { transition: opacity 0.25s linear; }
+.littext.lit span { opacity: clamp(0.2, calc((var(--p, 1) * (var(--n) + 4) - var(--i)) * 0.5), 1); }
+
+/* mono only where it carries figures: the chart ticks. Labels and keys read in the body face. */
+.xticks, .yticks { font-family: var(--mono); font-size: 0.8125rem; }
+.legend, .strip-key, .ylabel, .xlabel, .scale-note { font-size: 0.875rem; }
+@media print { .scene-btn { display: none !important; } }

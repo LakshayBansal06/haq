@@ -1,0 +1,45 @@
+/* Bars are a fixed strip with a hatched layer sliding over it, so the pattern never distorts. */
+.cut { background: var(--hatch); }
+.paid { background: var(--paid); }
+.maybe { background: var(--open); }
+.legend, .strip-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+.legend { margin-bottom: 0.5rem; }
+.strip-key { margin-top: 0.5rem; }
+.sw { display: inline-block; width: 1.1rem; height: 0.75rem; margin-right: 0.45rem; border-radius: 2px; }
+.strip { display: block; position: relative; overflow: hidden; height: 1.5rem; background: var(--paid); border-radius: 999px; box-shadow: 0 0 24px -6px color-mix(in srgb, var(--paid) 60%, transparent); }
+.strip i { position: absolute; inset: 0; transition: transform calc(520ms * var(--k)) var(--settle); }
+.say { position: relative; background: var(--accent); color: var(--on-accent); padding: 1.1rem 1.4rem; border-radius: var(--r); box-shadow: 0 16px 40px -18px rgb(var(--glow) / 0.6); font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem); font-weight: 650; line-height: 1.35; max-width: 40ch; }
+
+.ledger table { width: 100%; border-collapse: collapse; }
+.ledger th, .ledger td { padding: 0.75rem 0 0.65rem 0.75rem; text-align: right; vertical-align: top; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
+.ledger th:first-child { text-align: left; padding-left: 0; white-space: normal; width: 46%; font-weight: 600; }
+.ledger thead th { font-size: 0.875rem; line-height: 1.3; color: var(--muted); padding-top: 0; }
+.ledger tfoot th, .ledger tfoot td { font-weight: 700; border-bottom: 0; border-top: 1px solid var(--edge); font-size: 1.125rem; }
+.flow { display: block; position: relative; overflow: hidden; height: 0.6rem; margin-top: 0.4rem; min-width: 6px; background: var(--paid); border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) { .flow { transition: width var(--ui) var(--settle); } }
+.flow i { position: absolute; inset: 0; transition: transform calc(420ms * var(--k)) var(--settle); }
+.why { display: block; font-size: 0.9375rem; font-weight: 400; color: var(--muted); margin-top: 0.35rem; }
+.tear { display: block; position: relative; overflow: hidden; height: 0.9rem; border-radius: 3px; background: var(--panel-2); }
+.tear i { position: absolute; inset: 0; transition: transform calc(600ms * var(--k)) var(--settle); }
+.clause summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.3rem; color: var(--accent); font-size: 0.9375rem; font-weight: 550; padding: 0.45rem 0 0.2rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.clause summary::-webkit-details-marker { display: none; }
+.clause summary svg { transition: transform var(--micro); flex: none; }
+.clause[open] summary svg { transform: rotate(180deg); }
+.clause blockquote, .quote { background: var(--panel-2); border: 1px solid var(--line); padding: 0.9rem 1.1rem 0.75rem; border-radius: var(--r-s); font-size: 0.9375rem; font-weight: 400; color: var(--text); white-space: normal; max-width: 60ch; margin-top: 0.5rem; }
+.clause[open] blockquote { animation: slip-out calc(320ms * var(--k)) var(--settle); transform-origin: left top; }
+@keyframes slip-out { from { transform: translateY(-8px); opacity: 0; } }
+.readings li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.readings li:first-child { border-top: 0; padding-top: 0; }
+.readings h3 { margin: 0; }
+.readings dl { margin-top: 0.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.readings dt { font-size: 0.9375rem; color: var(--muted); }
+.readings dd { margin: 0; font-weight: 700; font-size: 1.125rem; }
+@media (max-width: 40rem) {
+  .ledger th, .ledger td { padding-left: 0.4rem; font-size: 0.9375rem; }
+  .ledger th:first-child { width: 37%; }
+  .ledger thead th { font-size: 0.8125rem; white-space: normal; }
+  .ledger tfoot th, .ledger tfoot td { font-size: 0.9375rem; }
+  .ledger .clause summary { display: inline; }
+  .ledger .clause summary svg { vertical-align: -0.15em; margin-left: 0.2rem; }
+  .readings dl { grid-template-columns: 1fr; gap: 0.4rem; }
+}
